@@ -1,193 +1,101 @@
-# FitTrack
+# FitTrack — Frontend Web (React + TypeScript + Material UI)
 
-Sistema web de gestão de academia para cadastro e acompanhamento de alunos
-matriculados. A aplicação permite listar, cadastrar, editar e excluir alunos por
-meio de uma interface React integrada a uma API REST.
+Interface Single Page Application (SPA) do sistema **FitTrack — Gestão de Academia**, desenvolvida em **React 19** e **TypeScript**, integrada à API RESTful Spring Boot com autenticação **JWT**, proteção de rotas privadas, gerenciamento reativo de cache e **exportação protegida de dados em CSV**.
 
-## Funcionalidades
+* **Repositório Backend:** [Math3ux/fittrack-api](https://github.com/Math3ux/fittrack-api)
 
-- Tela inicial com acesso ao sistema.
-- Listagem de alunos matriculados em tabela.
-- Cadastro de aluno com nome completo e e-mail.
-- Edição de alunos existentes.
-- Exclusão de alunos com confirmação no navegador.
-- Validação dos campos do formulário:
-  - nome obrigatório com pelo menos 3 caracteres;
-  - e-mail obrigatório em formato válido.
-- Indicadores de carregamento durante consultas e salvamentos.
-- Notificações globais de sucesso e erro.
-- Página 404 para rotas inexistentes.
-- Cache e invalidação das consultas de alunos com TanStack Query.
+---
 
-## Tecnologias
+## Tecnologias Utilizadas
 
-- [React](https://react.dev/) 19
-- [TypeScript](https://www.typescriptlang.org/) 6
-- [Vite](https://vite.dev/) 8
-- [Material UI](https://mui.com/) para componentes e layout
-- [React Router](https://reactrouter.com/) para navegação
-- [TanStack Query](https://tanstack.com/query) para consultas e mutações
-- [Axios](https://axios-http.com/) para comunicação HTTP
-- [Yup](https://github.com/jquense/yup) para validação
-- [Zustand](https://zustand.docs.pmnd.rs/) para notificações globais
+* **React 19** & **TypeScript**
+* **Vite** (Build tool e servidor de desenvolvimento)
+* **Material UI (MUI)** & **MUI Icons** (Componentes visuais e estilização responsiva)
+* **React Router DOM** (Navegação declarativa e proteção de rotas via `RotaPrivada`)
+* **Axios** (Cliente HTTP com Request/Response Interceptors para injeção de `Bearer Token` e tratamento de erros `401`)
+* **TanStack React Query** (Cache, sincronização e invalidação automática após mutações CRUD)
+* **Zustand** (Gerenciamento de estado global da sessão JWT e notificações `Snackbar`)
+* **Yup** (Validação de esquemas nos formulários de login e cadastro/edição)
+* **Docker & Nginx** (Build multi-stage e servidor estático para produção)
 
-## Pré-requisitos
+---
 
-- Node.js compatível com as versões usadas no projeto
-- npm
-- Acesso à API REST configurada em `VITE_API_URL`
-
-## Instalação
-
-Clone o repositório, entre na pasta do projeto e instale as dependências:
-
-```bash
-git clone https://github.com/Math3ux/fittrack.git
-cd fittrack
-npm install
-```
-
-Crie o arquivo `.env` a partir do exemplo:
-
-```bash
-cp .env.example .env
-```
-
-No Windows PowerShell, o mesmo arquivo pode ser copiado com:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Configure a URL da API no arquivo `.env`:
-
-```env
-VITE_API_URL=https://sua-api.example.com/api/v1/
-```
-
-O valor é lido pelo Vite em tempo de compilação. Depois de alterar o `.env`,
-reinicie o servidor de desenvolvimento.
-
-## Executando o projeto
-
-Inicie o servidor de desenvolvimento:
-
-```bash
-npm run dev
-```
-
-Por padrão, o Vite informa no terminal a URL local da aplicação.
-
-Para gerar a versão de produção:
-
-```bash
-npm run build
-```
-
-Para visualizar localmente a versão gerada:
-
-```bash
-npm run preview
-```
-
-Para executar o lint:
-
-```bash
-npm run lint
-```
-
-## API esperada
-
-A aplicação usa Axios com `VITE_API_URL` como `baseURL` e espera os seguintes
-endpoints:
-
-| Método | Endpoint | Uso |
-| --- | --- | --- |
-| `GET` | `/alunos` | Lista todos os alunos |
-| `GET` | `/alunos/:id` | Busca um aluno para edição |
-| `POST` | `/alunos` | Cadastra um novo aluno |
-| `PUT` | `/alunos/:id` | Atualiza um aluno |
-| `DELETE` | `/alunos/:id` | Exclui um aluno |
-
-O objeto de aluno utilizado pelo frontend possui o formato:
-
-```json
-{
-  "id": "1",
-  "nome": "Ana Souza",
-  "email": "ana.souza@example.com"
-}
-```
-
-As requisições possuem timeout de 5 segundos. Falhas de carregamento ou
-alteração são exibidas na interface por meio das notificações globais.
-
-## Rotas da aplicação
-
-| Rota | Descrição |
-| --- | --- |
-| `/` | Página inicial |
-| `/alunos` | Lista de alunos |
-| `/alunos/novo` | Formulário de cadastro |
-| `/alunos/editar/:id` | Formulário de edição |
-| Qualquer outra rota | Página 404 |
-
-As rotas de alunos são renderizadas por `RotaPrivada`. Atualmente, a
-autenticação está simulada e a rota sempre considera o usuário autenticado.
-Para habilitar login real, essa camada deve ser conectada a um estado de sessão
-e a uma estratégia de autenticação.
-
-## Estrutura do projeto
+## Estrutura do Projeto
 
 ```text
 fittrack/
-├── public/                 # Arquivos públicos e ícones
 ├── src/
-│   ├── components/         # Componentes reutilizáveis
-│   ├── hooks/              # Hooks de consulta, como useAlunos
-│   ├── pages/              # Páginas de listagem e formulário
-│   ├── routes/             # Controle de rotas privadas
-│   ├── services/           # Cliente Axios e integração com a API
-│   ├── store/              # Estado global com Zustand
-│   ├── App.tsx             # Rotas e páginas principais
-│   └── main.tsx            # Ponto de entrada e providers
-├── .env.example            # Exemplo de configuração de ambiente
-├── index.html              # HTML base da aplicação
-├── package.json             # Scripts e dependências
-├── tsconfig*.json           # Configuração do TypeScript
-└── vite.config.ts           # Configuração do Vite
+│   ├── components/
+│   │   └── NotificacaoGlobal.tsx   # Snackbar/Alert global conectado ao Zustand
+│   ├── hooks/
+│   │   └── useAlunos.ts            # Hook React Query para listagem de alunos
+│   ├── pages/
+│   │   ├── FormularioAluno.tsx     # Formulário híbrido (Create POST / Update PUT) com Yup
+│   │   ├── ListaAlunos.tsx         # Tabela MUI, exclusão, exportação CSV e logout seguro
+│   │   └── Login.tsx               # Tela de autenticação JWT com validação Yup
+│   ├── routes/
+│   │   └── RotaPrivada.tsx         # Guard de autenticação para rotas protegidas
+│   ├── services/
+│   │   └── api.ts                  # Instância Axios com Interceptors JWT
+│   ├── store/
+│   │   └── useAppStore.ts          # Store Zustand (token, usuário e notificações)
+│   ├── App.tsx                     # Definição de rotas públicas e privadas
+│   └── main.tsx                    # Ponto de entrada e QueryClientProvider
+├── .env.example
+├── Dockerfile
+├── nginx.conf
+└── package.json
 ```
 
-## Fluxo de dados
+---
 
-1. `main.tsx` cria o `QueryClient` e disponibiliza o TanStack Query.
-2. `App.tsx` configura o `BrowserRouter`, as rotas e as notificações globais.
-3. `useAlunos` busca a lista em `GET /alunos` e mantém os dados em cache por
-   cinco minutos.
-4. `FormularioAluno` executa `POST` ou `PUT` conforme a presença do parâmetro
-   `id`.
-5. `ListaAlunos` executa `DELETE` após a confirmação do usuário.
-6. Após uma mutação bem-sucedida, a consulta `alunos` é invalidada para que a
-   lista seja atualizada.
+## Funcionalidades Implementadas
 
-## Desenvolvimento
+* **Autenticação JWT & Rotas Privadas:** Redirecionamento automático para `/login` caso não exista token válido na sessão.
+* **CRUD Completo de Alunos:** Listagem (`GET`), cadastro (`POST`), edição (`PUT`) e exclusão com confirmação (`DELETE`), com atualização automática da tabela via React Query.
+* **Exportação de Dados Protegida (`GET /alunos/export`):** Download direto do arquivo `alunos_fittrack.csv` enviando o token JWT no cabeçalho `Authorization`.
+* **Logout Seguro:** Aciona `POST /api/auth/logout` para revogar o token na blacklist do servidor antes de limpar os dados da sessão local.
 
-Antes de abrir um pull request, recomenda-se executar:
+---
+
+## Como Executar Localmente
+
+### Pré-requisitos
+* **Node.js 20+** e **npm**
+* Backend **[fittrack-api](https://github.com/Math3ux/fittrack-api)** em execução na porta `8080`
+
+### Passo a passo
+```bash
+# 1. Clone o repositório
+git clone https://github.com/Math3ux/fittrack.git
+cd fittrack
+
+# 2. Configure a variável de ambiente
+cp .env.example .env
+# Verifique se o .env contém: VITE_API_URL=http://localhost:8080/api
+
+# 3. Instale as dependências
+npm install
+
+# 4. Inicie o servidor de desenvolvimento
+npm run dev
+```
+
+* Acesse `http://localhost:5173` no navegador.
+* **Credenciais de acesso:** usuário `admin` | senha `fittrack123`.
+
+---
+
+## Como Executar com Docker
+
+Na raiz do repositório `fittrack`:
 
 ```bash
-npm run build
-npm run lint
+# 1. Construir a imagem passando a URL da API
+docker build --build-arg VITE_API_URL=http://localhost:8080/api -t fittrack-web .
+
+# 2. Executar o container na porta 3000
+docker run -d -p 3000:80 --name fittrack-web fittrack-web
 ```
 
-O build valida o TypeScript e gera a pasta `dist/`. Dependências, arquivos de
-ambiente e artefatos de build não devem ser versionados; essas exclusões já
-estão configuradas no `.gitignore`.
-
-## Limitações conhecidas
-
-- Não há fluxo de autenticação implementado; a proteção de rotas é apenas um
-  ponto de extensão.
-- Não há testes automatizados no repositório.
-- O frontend depende da disponibilidade e do contrato da API externa.
-- O build pode emitir um aviso sobre o tamanho do bundle principal; isso não
-  impede a geração dos artefatos.
+* Acesse `http://localhost:3000` no navegador.
