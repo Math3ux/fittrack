@@ -69,9 +69,10 @@ export const FormularioAluno: React.FC = () => {
       );
       navigate('/alunos');
     },
-    onError: () => {
-      mostrarNotificacao('Erro ao salvar aluno. Tente novamente.', 'error');
-    }
+    onError: (error: any) => {
+      const mensagemErro = error.response?.data?.message || 'Erro ao salvar aluno. Tente novamente.';
+      mostrarNotificacao(mensagemErro, 'error');
+    },
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {

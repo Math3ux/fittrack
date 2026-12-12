@@ -1,15 +1,16 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
+import { useAppStore } from '../store/useAppStore';
 
 interface RotaPrivadaProps {
   children: React.ReactNode;
 }
 
 export const RotaPrivada: React.FC<RotaPrivadaProps> = ({ children }) => {
-  const estaAutenticado = true; 
+  const token = useAppStore((state) => state.token);
 
-  if (!estaAutenticado) {
-    return <Navigate to="/" replace />;
+  if (!token) {
+    return <Navigate to="/login" replace />;
   }
 
   return <>{children}</>;
